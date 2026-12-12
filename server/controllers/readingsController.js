@@ -13,4 +13,41 @@ async function getReadings(req, res) {
     }
 }
 
-module.exports = { getReadings };
+async function createReading(req, res) {
+    const { user_id, reading_date, slot, value } = req.body;
+    const validSlots = ["fasting", "before_breakfast", "after_breakfast", "before_lunch", "after_lunch", "before_dinner", "after_dinner", "bedtime"];
+    const glucoseValue = Number(value);
+
+    if (user_id == null || reading_date == null || slot == null || value == null ||
+        String(user_id).trim() === "" || String(reading_date).trim() === "" || String(slot).trim() === "") {
+        return res.status(400).json({ message: "user_id, reading_date, slot, and value are required" });
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(reading_date)) || Number.isNaN(Date.parse(`${reading_date}T00:00:00Z`))) {
+        return res.status(400).json({ message: "reading_date must be a valid YYYY-MM-DD date" });
+    }
+    if (!validSlots.includes(String(slot).trim().toLowerCase())) {
+        return res.status(400).json({ message: "slot is not valid" });
+    }
+    if (!Number.isInteger(Number(user_id)) || Number(user_id) <= 0 || !Number.isFinite(glucoseValue) || glucoseValue <= 0 || glucoseValue > 2000) {
+        return res.status(400).json({ message: "user_id or glucose value is invalid" });
+    }
+
+    try {
+        const result = await pool.query(
+            "INSERT INTO readings (user_id, reading_date, slot, value) VALUES ($1, $2, $3, $4) RETURNING id, user_id, reading_date, slot, value, created_at",
+            [Number(user_id), reading_date, String(slot).trim().toLowerCase(), glucoseValue]
+        );
+        return res.status(201).json(result.rows[0]);
+    } catch (error) {
+        if (error.code === "23505") {
+            return res.status(409).json({ message: "A reading already exists for this user, date, and slot" });
+        }
+        if (error.code === "23503") {
+            return res.status(400).json({ message: "user_id does not exist" });
+        }
+        console.error("Failed to create reading:", error.message);
+        return res.status(500).json({ message: "Failed to create reading" });
+    }
+}
+
+module.exports = { getReadings, createReading };
