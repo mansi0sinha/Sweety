@@ -1,8 +1,10 @@
 require("dotenv").config();
 const express = require("express");
 const pool = require("./config/db");
+const readingsRouter = require("./routes/readings");
 const app = express();
 app.use(express.json());
+app.use("/api/readings", readingsRouter);
 
 app.get("/api/health", async (req, res) => {
     try {
