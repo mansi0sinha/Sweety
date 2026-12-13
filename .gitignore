@@ -13,6 +13,10 @@ build/
 # Logs
 *.log
 npm-debug.log*
+coverage/
+*.pem
+*.key
+.secrets/
 
 # OS files
 .DS_Store
