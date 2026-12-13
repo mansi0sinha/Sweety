@@ -120,7 +120,25 @@ Run `cd server; npm test`. Jest/Supertest exercises an in-memory PostgreSQL-shap
 
 ## Screenshots
 
-Add dashboard, reading-history, and report screenshots here before submission.
+### Landing page
+
+![Sweety landing page](screenshots/Landing.png)
+
+### Login
+
+![Sweety login page](screenshots/Login.png)
+
+### Dashboard
+
+![Sweety dashboard](screenshots/Dashboard.png)
+
+### Reading history
+
+![Sweety reading history](screenshots/History.png)
+
+### Reports
+
+![Sweety reports](screenshots/Reports.png)
 
 ## Assumptions and limitations
 
