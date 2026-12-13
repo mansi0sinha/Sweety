@@ -4,7 +4,7 @@ const { duplicateSlotMessage, validateReading } = require("../utils/readingValid
 async function getReadings(req, res) {
     try {
         const result = await pool.query(
-            "SELECT id, user_id, reading_date, slot, value, created_at FROM readings WHERE user_id = $1 ORDER BY reading_date DESC, created_at DESC, id DESC",
+            "SELECT id, user_id, reading_date::text AS reading_date, slot, value, created_at FROM readings WHERE user_id = $1 ORDER BY reading_date DESC, created_at DESC, id DESC",
             [req.user.id]
         );
         return res.status(200).json(result.rows);
@@ -31,7 +31,7 @@ async function createReading(req, res) {
             return res.status(409).json({ message: duplicateSlotMessage(reading.slot) });
         }
         const result = await client.query(
-            "INSERT INTO readings (user_id, reading_date, slot, value) VALUES ($1, $2, $3, $4) RETURNING id, user_id, reading_date, slot, value, created_at",
+            "INSERT INTO readings (user_id, reading_date, slot, value) VALUES ($1, $2, $3, $4) RETURNING id, user_id, reading_date::text AS reading_date, slot, value, created_at",
             [req.user.id, reading.date, reading.slot, reading.value]
         );
         await client.query("COMMIT");
@@ -70,7 +70,7 @@ async function updateReading(req, res) {
             return res.status(400).json({ message: "You can add only 4 readings per day." });
         }
         const result = await client.query(
-            "UPDATE readings SET reading_date = $1, slot = $2, value = $3 WHERE id = $4 AND user_id = $5 RETURNING id, user_id, reading_date, slot, value, created_at",
+            "UPDATE readings SET reading_date = $1, slot = $2, value = $3 WHERE id = $4 AND user_id = $5 RETURNING id, user_id, reading_date::text AS reading_date, slot, value, created_at",
             [reading.date, reading.slot, reading.value, id, req.user.id]
         );
         await client.query("COMMIT");

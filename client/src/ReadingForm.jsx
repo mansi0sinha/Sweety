@@ -13,7 +13,11 @@ export function localDateValue(date = new Date()) {
 }
 
 export function readingDateValue(readingDate) {
-  return String(readingDate).slice(0, 10);
+  if (readingDate instanceof Date) return localDateValue(readingDate);
+  const value = String(readingDate);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.valueOf()) ? value.slice(0, 10) : localDateValue(parsed);
 }
 
 export default function ReadingForm({ initialValue, busy, onSubmit, onCancel, existingReadings = [] }) {

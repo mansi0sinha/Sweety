@@ -94,7 +94,7 @@ export default function App() {
               <section className="panel add-reading-panel"><div className="panel-title"><div><p className="overline">DAILY CHECK-IN</p><h2>Add a reading</h2></div><span className="form-plus">＋</span></div><p className="panel-copy">Save a glucose value for one of today’s four slots.</p><ReadingForm key="today-new" initialValue={null} busy={saving} onSubmit={(payload) => saveReading(payload, null)} existingReadings={readings} /></section>
             </div>}
           </>} />
-          <Route path="/history" element={<><section className="page-intro"><p className="overline">YOUR READING DIARY</p><h1>History</h1><p>All your glucose readings, together in one place.</p></section><HistoryPage readings={readings} loading={loading} editing={editing} busy={saving} onEdit={setEditing} onCancel={() => setEditing(null)} onSave={saveReading} onDelete={deleteReading} deletingId={deletingId}/></>} />
+          <Route path="/history" element={<HistoryPage readings={readings} loading={loading} editing={editing} busy={saving} onEdit={setEditing} onCancel={() => setEditing(null)} onSave={saveReading} onDelete={deleteReading} deletingId={deletingId}/>} />
           <Route path="/reports" element={<><section className="page-intro"><p className="overline">YOUR TRENDS</p><h1>Reports</h1><p>Review a clear summary of your readings over time.</p></section><Reports token={token} onUnauthorized={signOut} onAddClick={() => navigate("/today")} /></>} />
           <Route path="*" element={<Navigate to="/today" replace />} />
         </Routes>

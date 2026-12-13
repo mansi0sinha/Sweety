@@ -29,12 +29,12 @@ async function fakeQuery(sql, params = []) {
     users.push(user);
     return { rows: [{ id: user.id, name: user.name, email: user.email }] };
   }
-  if (text.startsWith("SELECT ID, USER_ID, READING_DATE, SLOT, VALUE, CREATED_AT, COUNT(*) OVER()")) {
+  if (text.startsWith("SELECT ID, USER_ID, READING_DATE::TEXT AS READING_DATE, SLOT, VALUE, CREATED_AT, COUNT(*) OVER()")) {
     const rows = readings.filter((row) => row.user_id === params[0] && row.reading_date >= params[1] && row.reading_date <= params[2]).sort((a, b) => b.reading_date.localeCompare(a.reading_date));
     const values = rows.map((row) => row.value);
     return { rows: rows.map((row) => ({ ...row, total: rows.length, highest: Math.max(...values), lowest: Math.min(...values), average: (values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(1) })) };
   }
-  if (text.startsWith("SELECT ID, USER_ID, READING_DATE, SLOT, VALUE, CREATED_AT FROM READINGS WHERE USER_ID = $1 ORDER")) return { rows: readings.filter((row) => row.user_id === params[0]).sort((a, b) => b.reading_date.localeCompare(a.reading_date)).map((row) => ({ ...row })) };
+  if (text.startsWith("SELECT ID, USER_ID, READING_DATE::TEXT AS READING_DATE, SLOT, VALUE, CREATED_AT FROM READINGS WHERE USER_ID = $1 ORDER")) return { rows: readings.filter((row) => row.user_id === params[0]).sort((a, b) => b.reading_date.localeCompare(a.reading_date)).map((row) => ({ ...row })) };
   if (text.startsWith("DELETE FROM READINGS")) {
     const index = readings.findIndex((row) => row.id === params[0] && row.user_id === params[1]);
     if (index < 0) return { rows: [] };

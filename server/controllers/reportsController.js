@@ -17,7 +17,7 @@ async function getReport(req, res, type) {
     if (!range) return res.status(400).json({ message: "Choose a valid date that is not in the future." });
     try {
         const result = await pool.query(
-            `SELECT id, user_id, reading_date, slot, value, created_at,
+            `SELECT id, user_id, reading_date::text AS reading_date, slot, value, created_at,
                     COUNT(*) OVER()::int AS total, MAX(value) OVER() AS highest,
                     MIN(value) OVER() AS lowest, ROUND(AVG(value) OVER()::numeric, 1) AS average
              FROM readings
