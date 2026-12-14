@@ -5,7 +5,8 @@ export default function Dashboard({ readings, onEdit }) {
   const todayReadings = readings.filter((reading) => readingDateValue(reading.reading_date) === today);
   const average = todayReadings.length ? (todayReadings.reduce((sum, row) => sum + Number(row.value), 0) / todayReadings.length).toFixed(1) : null;
   return <div className="today-layout">
-    <section className="today-overview"><div className="today-heading"><div><p className="overline">YOUR DAILY OVERVIEW</p><h2>Today’s readings</h2><p>One gentle check-in at a time.</p></div><span className="today-date">{new Date(`${today}T00:00:00`).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</span></div>
+    <section className="today-overview">
+      <div className="today-heading"><div><p className="overline">YOUR DAILY OVERVIEW</p><h2>Today’s readings</h2><p>One gentle check-in at a time.</p></div><span className="today-date">{new Date(`${today}T00:00:00`).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</span></div>
       <div className="today-stats"><div><span>Today’s average</span><strong>{average ? <>{average} <small>mg/dL</small></> : "—"}</strong></div><div><span>Readings today</span><strong>{todayReadings.length}<small> / 4</small></strong></div></div>
       <div className="slot-grid">{READING_SLOTS.map(([slot, label]) => {
         const reading = todayReadings.find((item) => item.slot === slot);
