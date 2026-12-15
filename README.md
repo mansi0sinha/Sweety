@@ -93,7 +93,7 @@ Run `cd server; npm run seed`. The script creates or updates only `demo@sweety.l
 - Email: `demo@sweety.local`
 - Password: `SweetyDemo2026!`
 
-This is a local assessment account only. Change/remove it before deploying anywhere public.
+
 
 ## API
 
