@@ -9,7 +9,8 @@ const features = [
 
 export default function LandingPage() {
   return <div className="landing-page">
-    <header className="landing-header"><Link to="/" className="brand-link"><Brand /></Link><nav><Link to="/login">Log in</Link><Link className="button button-primary" to="/signup">Get started</Link></nav></header>
+    <header className="landing-header"><Link to="/" className="brand-link"><Brand /></Link><nav><Link to="/login">Log in</Link><Link className="button button-primary" to="/signup">Get started</Link></nav>
+    </header>
     <main>
       <section className="landing-hero"><div className="hero-copy"><p className="overline">A CLEARER DAILY DIARY</p><h1>A clear record of your blood glucose.</h1><p>Record four readings a day, keep them in one place, and review your history when you need it.</p><div className="hero-actions"><Link className="button button-primary" to="/signup">Get started <span>→</span></Link><Link className="button button-secondary" to="/login">Log in</Link></div><p className="hero-note">A thoughtful way to keep track, one reading at a time.</p></div>
         <div className="landing-sample-card"><div className="sample-topline"><div><span className="overline">DAILY SUMMARY</span><h2>Today at a glance</h2></div><span className="sample-date">EXAMPLE</span></div><div className="landing-average"><strong>128</strong><span>mg/dL<br/>average</span></div><div className="sample-reading-list"><div><span><i className="slot-dot dot-blue"/>Morning (fasting)</span><b>112 <small>mg/dL</small></b></div><div><span><i className="slot-dot dot-violet"/>After breakfast</span><b>146 <small>mg/dL</small></b></div><div><span><i className="slot-dot dot-cyan"/>After lunch</span><b>132 <small>mg/dL</small></b></div><div><span><i className="slot-dot dot-slate"/>After dinner</span><b>— <small>mg/dL</small></b></div></div><p className="example-caption">Illustrative example</p></div>
